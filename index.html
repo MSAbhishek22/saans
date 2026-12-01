@@ -202,6 +202,99 @@
   </section>
 </main>
 
+<style>
+.pass{max-width:760px;margin:0 auto;padding:6px 20px 10px;display:grid;gap:20px}
+.pass .card h2{margin-bottom:10px}
+.pass p{margin:0 0 10px;line-height:1.6}
+.pass p:last-child{margin-bottom:0}
+.pass figure{margin:0 0 16px}
+.pass figure:last-child{margin-bottom:0}
+.pass figure img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px}
+.pass figcaption{margin-top:8px;font-size:.95rem;line-height:1.55}
+.pass figcaption strong{color:var(--accent)}
+.pass .disclosure{font-size:.88rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.pass table.counts{width:100%;border-collapse:collapse;font-size:.95rem;margin:4px 0 10px}
+.pass table.counts th,.pass table.counts td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.pass table.counts th{background:rgba(20,32,26,.06)}
+.pass .limits{display:grid;gap:10px}
+.pass .limit{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:rgba(255,255,255,.78)}
+.pass .limit h3{margin:0 0 4px;font-size:1.02rem}
+.pass .limit p{margin:0;font-size:.95rem}
+.pass ol.path{margin:0;padding-left:20px;display:grid;gap:8px;line-height:1.6}
+</style>
+<div class="pass" aria-label="The story, one night walked, counted results, privacy, limits and the judge's path">
+<section class="card glass">
+<h2>Why this page answers a different question</h2>
+<p>Most air apps stop at a number. A number does not tell a parent whether the children can play outside after school, or tell you whether your father should take his morning walk. The honest question is not &ldquo;how bad is the air?&rdquo; but &ldquo;when is it least bad, for this person?&rdquo;</p>
+<p>Saans was built around that second question. It reads the forecast the way you would read a train timetable &mdash; hour by hour, looking for the clean stretch &mdash; and it holds a stricter line for the people the air hurts first. On a good day that means a clear answer. On a bad night, as the walk below shows, it means refusing to dress up a bad hour as a safe one.</p>
+</section>
+
+<section class="card glass">
+<h2>One night, walked</h2>
+<p>Delhi, Monday 1 December 2026, late at night &mdash; the hour this planner was quietly built for, when there is almost no day left to plan with.</p>
+<figure>
+<img src="walk/01-opening.jpg" alt="Saans opening screen: the breathing green shape above the problem, solution and outcome sections" loading="lazy">
+<figcaption><strong>The page opens on the air itself.</strong> A breathing shape, not a dashboard of dials &mdash; then the question the page exists to answer.</figcaption>
+</figure>
+<figure>
+<img src="walk/02-tonight.jpg" alt="Delhi now card: US AQI 243, Very unhealthy, PM2.5 267.3, PM10 268.2, 17.8 times the WHO 24-hour line" loading="lazy">
+<figcaption><strong>Tonight&rsquo;s reading, in full.</strong> Delhi at 11pm: US AQI 243, Very unhealthy. PM2.5 sits at 17.8 times the WHO 24-hour line, and the card says so next to the number.</figcaption>
+</figure>
+<figure>
+<img src="walk/03-least-bad.jpg" alt="Planner card: Least bad window, Very unhealthy, 11pm to 1am, US AQI 245, with the advice to keep it short and wear a mask" loading="lazy">
+<figcaption><strong>Asked for the best hours, Saans refuses to invent one.</strong> No window tonight is under the safe line, so it shows the least-bad &mdash; 11pm to 1am at 245 &mdash; and names it as the best of a bad day.</figcaption>
+</figure>
+<figure>
+<img src="walk/04-asthma.jpg" alt="The same night with the asthma profile selected: the verdict tightens and the planner line drops to AQI 50 or under" loading="lazy">
+<figcaption><strong>For an asthma profile, the line drops to AQI 50.</strong> The words tighten &mdash; wait for a cleaner window &mdash; but the planner still cannot point to one, because tonight there isn&rsquo;t one. That is the truth of this night, not a gap in the app.</figcaption>
+</figure>
+<p class="disclosure">How this walk was made: the four screens come from this exact build, driven on a local copy on 1 December at about 11:35pm IST. The test browser cannot reach the data service directly, so it was handed the live service&rsquo;s Delhi answer fetched at the same time, and the same Three.js file the live page loads. On the live site, your own browser fetches both directly. No screen was edited.</p>
+</section>
+
+<section class="card glass">
+<h2>Results, counted</h2>
+<table class="counts">
+<tr><th>What was counted</th><th>Count</th><th>How</th></tr>
+<tr><td>Tests in the repo suite</td><td>42 of 42 pass</td><td><code>node tests/test.js</code> &mdash; unit checks plus a live-API smoke test, run before this page was touched</td></tr>
+<tr><td>Forecast hours in tonight&rsquo;s Delhi answer</td><td>48 hours, all 48 in the Very unhealthy band (AQI 231&ndash;276)</td><td>The app&rsquo;s own band rules run over the live payload it received that night</td></tr>
+<tr><td>Hours from 11pm to tomorrow midday under the safe line</td><td>0 of 14 &mdash; for every profile (lines at 150 / 100 / 100 / 50)</td><td>The app&rsquo;s own planner run on the same payload</td></tr>
+<tr><td>Tomorrow morning, 6&ndash;10am</td><td>Mean AQI 267, Very unhealthy</td><td>The app&rsquo;s own tomorrow line, rendered in the walk session</td></tr>
+<tr><td>What one load covers</td><td>10 preset cities plus any place by search &middot; 6 AQI bands &middot; 4 profiles &middot; 48 hourly values</td><td>Counted in the shipped code, not the marketing copy</td></tr>
+</table>
+<p>The counts above come from running the app&rsquo;s own code on the live answer it received &mdash; nothing was typed in to make a better story. A cleaner night would give different numbers, and the planner would name real windows instead of a least-bad one.</p>
+</section>
+
+<section class="card glass">
+<h2>What leaves your phone or laptop</h2>
+<p><strong>Almost nothing.</strong> There is no account and no sign-up. The app stores nothing &mdash; no history, no cookies, no local storage; close the tab and nothing about your evening remains anywhere.</p>
+<p>Two requests are the whole conversation: your city&rsquo;s coordinates go to the Open-Meteo Air Quality API to fetch the forecast, and if you search for a place, the words you type go to the Open-Meteo Geocoding API. There are no analytics, no adverts and no tracker scripts. The only other download is the Three.js library that draws the breathing shape, served from a public CDN.</p>
+<p>The advice can be checked by hand: the full rule table sits under &ldquo;How this works&rdquo; above, and every verdict on the page follows from it and the forecast &mdash; there is no hidden model to trust.</p>
+</section>
+
+<section class="card">
+<h2>Honest limits</h2>
+<div class="limits">
+<div class="limit"><h3>A forecast, not a sensor</h3><p>The numbers are the Copernicus CAMS model&rsquo;s forecast, served by Open-Meteo &mdash; not a reading from a CPCB ground station near you. A local spike, a fire or a traffic jam can make your street worse than the model&rsquo;s hour.</p></div>
+<div class="limit"><h3>The US scale, not India&rsquo;s</h3><p>Saans bands air the US AQI way. India&rsquo;s CPCB AQI uses different breaks, so the same air can carry a different number on an official Indian board. The PM values underneath are the same either way.</p></div>
+<div class="limit"><h3>Not medical advice</h3><p>The profile lines are plain, hand-written guidance for everyday decisions. For a real condition, your doctor and official CPCB readings come first &mdash; the app says this under &ldquo;How this works&rdquo; too.</p></div>
+<div class="limit"><h3>The breathing shape is a picture, not a gauge</h3><p>The green shape at the top breathes on a timer. It does not speed up, slow down or change colour with the AQI. The numbers below it are the data; the shape is there to make you pause, nothing more.</p></div>
+<div class="limit"><h3>One service deep</h3><p>If Open-Meteo is down, Saans shows an error and a retry button. It never fills the gap with stored or made-up numbers &mdash; an empty answer over a fake one.</p></div>
+<div class="limit"><h3>Tomorrow is a first look</h3><p>The morning line is the mean of five forecast hours (6&ndash;10am). It is a planning hint for tonight, not a promise about tomorrow.</p></div>
+</div>
+</section>
+
+<section class="card glass">
+<h2>The judge&rsquo;s path &mdash; two minutes, no account</h2>
+<ol class="path">
+<li>Open the live page. Delhi loads on its own &mdash; read tonight&rsquo;s number, its band in words, and the verdict line under it.</li>
+<li>Tap <strong>Asthma / heart condition</strong>. Watch the verdict tighten and the planner&rsquo;s line drop to AQI 50.</li>
+<li>Scroll to <strong>Best hours to go out</strong>. On a clean day you get up to three windows; on a bad night you get one least-bad window, named as such.</li>
+<li>Check the hour-by-hour strip and the tomorrow-morning line &mdash; the same forecast, nothing re-typed.</li>
+<li>Open <strong>How this works</strong> and test one verdict against the printed rule table by hand.</li>
+</ol>
+</section>
+</div>
+
 <footer class="wrap foot">
   <p>Air-quality data: <a href="https://open-meteo.com/en/docs/air-quality-api">Open-Meteo Air Quality API</a> · Copernicus CAMS. Place search: Open-Meteo Geocoding API. Built for EvoHacks 2.</p>
 </footer>
